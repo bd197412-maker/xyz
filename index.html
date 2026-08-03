@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Businge Daglous — Portfolio Ledger</title>
+    <meta
+      name="description"
+      content="Businge Daglous is a final-year Computer Science student at Cavendish University Uganda building software worth keeping and leading peer tech community work."
+    />
+    <meta property="og:title" content="Businge Daglous — Portfolio Ledger" />
+    <meta
+      property="og:description"
+      content="Computer science student building software worth keeping — and the community around it."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3Crect width='1200' height='630' fill='%23E7E2D3'/%3E%3Crect x='74' y='74' width='1052' height='482' rx='20' fill='%23DCD5C1' stroke='%232F4A3C' stroke-width='4'/%3E%3Ctext x='120' y='280' fill='%2322201B' font-family='Georgia, serif' font-size='78'%3EBusinge Daglous%3C/text%3E%3Ctext x='120' y='355' fill='%236B6558' font-family='Courier New, monospace' font-size='28' letter-spacing='2'%3ECAVENDISH UNIVERSITY UGANDA %E2%80%A2 CLASS OF 2026%3C/text%3E%3Cline x1='120' y1='390' x2='760' y2='390' stroke='%23A9812F' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <meta name="theme-color" content="#E7E2D3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght,ital@6..72,500,0;6..72,500,1;6..72,600,0&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --linen: #e7e2d3;
+        --ink: #22201b;
+        --ledger: #2f4a3c;
+        --brass: #a9812f;
+        --taupe: #6b6558;
+        --linen-dark: #dcd5c1;
+        --focus-ring: 0 0 0 2px var(--linen), 0 0 0 4px var(--brass);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "IBM Plex Sans", "Segoe UI", Roboto, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        color: var(--ink);
+        background: var(--linen);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.035;
+        background-image:
+          radial-gradient(circle at 15% 20%, #22201b 0.8px, transparent 1px),
+          radial-gradient(circle at 80% 60%, #2f4a3c 0.8px, transparent 1px),
+          radial-gradient(circle at 55% 80%, #6b6558 0.8px, transparent 1px);
+        background-size: 14px 14px, 19px 19px, 23px 23px;
+        z-index: 0;
+      }
+
+      a,
+      button {
+        color: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+        border-radius: 4px;
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        width: min(1120px, 88vw);
+        margin: 0 auto;
+        padding: 2rem 0 4.5rem;
+      }
+
+      .mono {
+        font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 0.74rem;
+        color: var(--taupe);
+      }
+
+      .site-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 3.2rem;
+      }
+
+      .site-nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+      }
+
+      .site-nav a {
+        text-decoration: none;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        letter-spacing: 0.06em;
+        font-size: 0.8rem;
+        color: var(--ledger);
+        padding: 0.2rem 0.25rem;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 4.5rem;
+      }
+
+      .hero-copy {
+        grid-column: 1 / span 7;
+      }
+
+      .hero-image-wrap {
+        grid-column: 8 / span 5;
+        justify-self: end;
+        width: min(360px, 100%);
+        aspect-ratio: 4 / 5;
+        border: 1px solid rgba(47, 74, 60, 0.28);
+        background: var(--linen-dark);
+        padding: 0.7rem;
+      }
+
+      .hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: sepia(0.25) saturate(0.6) contrast(1.03) hue-rotate(-8deg);
+      }
+
+      h1 {
+        font-family: "Newsreader", Georgia, "Times New Roman", serif;
+        font-weight: 600;
+        font-size: clamp(2.45rem, 5.2vw, 4.5rem);
+        line-height: 1.05;
+        margin: 0.5rem 0 0;
+        opacity: 0;
+      }
+
+      .hero-subhead {
+        font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+        max-width: 33ch;
+        margin: 1.25rem 0 1.8rem;
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        text-decoration: none;
+        color: var(--ledger);
+        font-weight: 600;
+        border-bottom: 1px solid transparent;
+      }
+
+      .cta:hover {
+        border-bottom-color: var(--brass);
+      }
+
+      main section {
+        margin-bottom: 3.4rem;
+      }
+
+      .section-head {
+        margin-bottom: 1rem;
+      }
+
+      h2,
+      h3 {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 500;
+        line-height: 1.2;
+        margin: 0 0 0.45rem;
+      }
+
+      h2 {
+        font-size: clamp(1.66rem, 2.7vw, 2.15rem);
+      }
+
+      h3 {
+        font-size: clamp(1.3rem, 2.15vw, 1.7rem);
+      }
+
+      .about-quote {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: clamp(1.2rem, 2vw, 1.6rem);
+        font-style: italic;
+        margin: 0;
+        max-width: 68ch;
+      }
+
+      .work-list {
+        display: grid;
+        gap: 1.1rem;
+      }
+
+      .work-entry {
+        background: var(--linen-dark);
+        border: 1px solid rgba(47, 74, 60, 0.24);
+        padding: 1.15rem;
+      }
+
+      .entry-no {
+        margin-bottom: 0.45rem;
+      }
+
+      .work-entry p {
+        margin: 0.45rem 0 0;
+      }
+
+      .work-diagram {
+        margin-top: 0.8rem;
+        width: 100%;
+        max-width: 380px;
+        height: auto;
+      }
+
+      .work-title-wrap {
+        display: inline-block;
+      }
+
+      .experience-list,
+      .leadership-list {
+        margin: 0;
+        padding-left: 1.05rem;
+        display: grid;
+        gap: 0.65rem;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .skill-group {
+        background: var(--linen-dark);
+        border: 1px solid rgba(47, 74, 60, 0.24);
+        padding: 1rem;
+      }
+
+      .skill-group h3 {
+        font-size: 1.15rem;
+        margin-bottom: 0.4rem;
+      }
+
+      .skill-group p {
+        margin: 0;
+      }
+
+      .contact-card {
+        background: var(--linen-dark);
+        border: 1px solid rgba(47, 74, 60, 0.24);
+        padding: 1.1rem;
+      }
+
+      .needs-input {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.79rem;
+        letter-spacing: 0.05em;
+        color: var(--taupe);
+      }
+
+      footer {
+        margin-top: 2.5rem;
+        padding-top: 1rem;
+      }
+
+      ledger-rule {
+        display: block;
+        width: 100%;
+      }
+
+      .hero-rule {
+        max-width: 420px;
+        margin: 0.6rem 0 0;
+      }
+
+      .section-rule {
+        max-width: 220px;
+      }
+
+      .project-underline {
+        max-width: 260px;
+        margin-top: 0.2rem;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      @media (max-width: 900px) {
+        .page {
+          width: min(1120px, 92vw);
+        }
+
+        .hero-copy,
+        .hero-image-wrap {
+          grid-column: 1 / -1;
+        }
+
+        .hero-image-wrap {
+          justify-self: start;
+          max-width: 320px;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .site-nav {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.6rem;
+        }
+
+        .site-nav ul {
+          flex-wrap: wrap;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+        }
+
+        .reveal,
+        h1 {
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <nav class="site-nav" aria-label="Primary">
+          <span class="mono">BD</span>
+          <ul>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#community">Leadership</a></li>
+            <li><a href="#contact">Contact →</a></li>
+          </ul>
+        </nav>
+        <section class="hero" id="top">
+          <div class="hero-copy">
+            <p class="mono">Cavendish University Uganda · Class of 2026</p>
+            <h1 id="name">Businge Daglous</h1>
+            <ledger-rule
+              class="hero-rule"
+              color="ledger"
+              trigger="load"
+              aria-hidden="true"
+            ></ledger-rule>
+            <p class="hero-subhead">
+              Computer science student building software worth keeping — and the
+              community around it.
+            </p>
+            <a class="cta" href="#work">See the work →</a>
+          </div>
+          <figure class="hero-image-wrap reveal">
+            <img
+              class="hero-image"
+              src="https://github.com/user-attachments/assets/1fa5ad32-ccf6-4e38-beec-16428842c81c"
+              alt="Portrait of Businge Daglous"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+        </section>
+      </header>
+
+      <main>
+        <section id="about" class="reveal">
+          <div class="section-head">
+            <p class="mono">About</p>
+            <ledger-rule
+              class="section-rule"
+              color="brass"
+              trigger="scroll"
+              aria-hidden="true"
+            ></ledger-rule>
+          </div>
+          <blockquote class="about-quote">
+            I'm a final-year Computer Science student at Cavendish University
+            Uganda, graduating in August 2026. I like software that's built the
+            way a good ledger is kept — precisely, and in a way someone else
+            could pick up and understand. That shows up in how I plan before I
+            build (I write exhaustive specs before writing code) and in what
+            I've chosen to spend time on outside class: leading a peer tech
+            community, taking on real client work, and following premium UI/UX
+            design closely enough that this site is one of my projects too.
+          </blockquote>
+        </section>
+
+        <section id="work">
+          <div class="section-head reveal">
+            <p class="mono">Selected Work</p>
+            <ledger-rule
+              class="section-rule"
+              color="ledger"
+              trigger="scroll"
+              aria-hidden="true"
+            ></ledger-rule>
+          </div>
+          <div class="work-list">
+            <article class="work-entry">
+              <p class="mono entry-no">Entry No. 01</p>
+              <div class="work-title-wrap">
+                <h3>This Portfolio.</h3>
+                <ledger-rule
+                  class="project-underline"
+                  color="brass"
+                  trigger="hover"
+                  aria-hidden="true"
+                ></ledger-rule>
+              </div>
+              <p>
+                Designed and fully specified before a line of code was written.
+                Next.js, TypeScript, Tailwind CSS, Framer Motion, GSAP.
+              </p>
+            </article>
+
+            <article class="work-entry">
+              <p class="mono entry-no">Entry No. 02</p>
+              <div class="work-title-wrap">
+                <h3>Data Insights AI Pipeline Reports.</h3>
+                <ledger-rule
+                  class="project-underline"
+                  color="brass"
+                  trigger="hover"
+                  aria-hidden="true"
+                ></ledger-rule>
+              </div>
+              <p>
+                Client project delivered through Riipen, a work-integrated
+                learning platform, for Budtenders Association Inc., built with a
+                student team.
+              </p>
+              <svg
+                class="work-diagram"
+                viewBox="0 0 420 94"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <circle cx="30" cy="47" r="10" fill="none" stroke="#2F4A3C" stroke-width="2.2" />
+                <circle cx="210" cy="20" r="10" fill="none" stroke="#2F4A3C" stroke-width="2.2" />
+                <circle cx="390" cy="47" r="10" fill="none" stroke="#2F4A3C" stroke-width="2.2" />
+                <circle cx="210" cy="74" r="10" fill="none" stroke="#2F4A3C" stroke-width="2.2" />
+                <path d="M40 45 C90 45 120 27 198 22" fill="none" stroke="#2F4A3C" stroke-width="2" />
+                <path d="M219 21 C298 21 338 38 378 45" fill="none" stroke="#2F4A3C" stroke-width="2" />
+                <path d="M40 50 C108 56 138 68 198 73" fill="none" stroke="#2F4A3C" stroke-width="2" />
+                <path d="M220 72 C284 67 335 54 378 49" fill="none" stroke="#2F4A3C" stroke-width="2" />
+              </svg>
+            </article>
+
+            <article class="work-entry">
+              <p class="mono entry-no">Entry No. 03</p>
+              <div class="work-title-wrap">
+                <h3>Workflow Automation Project.</h3>
+                <ledger-rule
+                  class="project-underline"
+                  color="brass"
+                  trigger="hover"
+                  aria-hidden="true"
+                ></ledger-rule>
+              </div>
+              <p>
+                Led a university team ("Group Two") building an n8n-based
+                automation workflow, including setting up and presenting the
+                team's project environment.
+              </p>
+              <svg
+                class="work-diagram"
+                viewBox="0 0 420 108"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <rect x="14" y="40" width="82" height="28" rx="8" fill="none" stroke="#2F4A3C" stroke-width="2.2" />
+                <rect x="169" y="40" width="82" height="28" rx="8" fill="none" stroke="#2F4A3C" stroke-width="2.2" />
+                <rect x="324" y="40" width="82" height="28" rx="8" fill="none" stroke="#2F4A3C" stroke-width="2.2" />
+                <path d="M98 54 H159" fill="none" stroke="#2F4A3C" stroke-width="2.2" />
+                <path d="M251 54 H314" fill="none" stroke="#2F4A3C" stroke-width="2.2" />
+                <path d="M210 68 V93 C210 99 215 102 220 102 H366" fill="none" stroke="#2F4A3C" stroke-width="2.2" />
+                <circle cx="366" cy="102" r="4" fill="#2F4A3C" />
+              </svg>
+            </article>
+          </div>
+        </section>
+
+        <section id="experience" class="reveal">
+          <div class="section-head">
+            <p class="mono">Experience</p>
+            <ledger-rule
+              class="section-rule"
+              color="ledger"
+              trigger="scroll"
+              aria-hidden="true"
+            ></ledger-rule>
+          </div>
+          <ul class="experience-list">
+            <li>
+              <strong>Internship, Supercom</strong> — placement arranged
+              through Cavendish's ICT internship program.
+            </li>
+            <li>Freelance work, taken on alongside coursework.</li>
+          </ul>
+        </section>
+
+        <section id="community" class="reveal">
+          <div class="section-head">
+            <p class="mono">Leadership and Community</p>
+            <ledger-rule
+              class="section-rule"
+              color="ledger"
+              trigger="scroll"
+              aria-hidden="true"
+            ></ledger-rule>
+          </div>
+          <ul class="leadership-list">
+            <li>
+              <strong>Founder, 101 Code Crafts</strong> — a tech community for
+              fellow Cavendish students, run with an active Slack workspace.
+            </li>
+            <li><strong>Computer Science Club</strong> — leadership role.</li>
+          </ul>
+        </section>
+
+        <section id="skills" class="reveal">
+          <div class="section-head">
+            <p class="mono">Skills</p>
+            <ledger-rule
+              class="section-rule"
+              color="brass"
+              trigger="scroll"
+              aria-hidden="true"
+            ></ledger-rule>
+          </div>
+          <div class="skills-grid">
+            <article class="skill-group">
+              <h3>Languages</h3>
+              <p>TypeScript, JavaScript, Python, Java</p>
+            </article>
+            <article class="skill-group">
+              <h3>Frontend &amp; Motion</h3>
+              <p>Next.js, React, Tailwind CSS, Framer Motion, GSAP</p>
+            </article>
+            <article class="skill-group">
+              <h3>Automation &amp; Data</h3>
+              <p>
+                n8n, Python (data structures, web data retrieval, visualization)
+              </p>
+            </article>
+            <article class="skill-group">
+              <h3>Craft</h3>
+              <p>UI/UX design, technical specification writing</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="contact" class="reveal">
+          <div class="section-head">
+            <p class="mono">Contact</p>
+            <ledger-rule
+              class="section-rule"
+              color="ledger"
+              trigger="scroll"
+              aria-hidden="true"
+            ></ledger-rule>
+          </div>
+          <h2>Get in touch</h2>
+          <div class="contact-card">
+            <p class="needs-input">[NEEDS INPUT: email address]</p>
+            <p class="needs-input">[NEEDS INPUT: GitHub URL]</p>
+            <p class="needs-input">[NEEDS INPUT: LinkedIn URL]</p>
+            <a class="cta" href="mailto:[NEEDS_INPUT_EMAIL]">Send an email →</a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p class="mono">Kept and maintained by Businge Daglous · Built <span id="year"></span></p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script>
+      class LedgerRule extends HTMLElement {
+        connectedCallback() {
+          const colorKey = this.getAttribute("color") || "ledger";
+          const trigger = this.getAttribute("trigger") || "scroll";
+          const palette = getComputedStyle(document.documentElement);
+          const strokeColor = palette.getPropertyValue(`--${colorKey}`).trim() || palette.getPropertyValue("--ledger").trim();
+
+          this.innerHTML = `
+            <svg viewBox="0 0 300 12" preserveAspectRatio="none" role="presentation" aria-hidden="true">
+              <path d="M2 6 C 35 4.7, 61 7.2, 94 6 C 125 4.8, 154 7.3, 185 6 C 217 4.6, 247 7.1, 298 6"
+                    fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          `;
+
+          const path = this.querySelector("path");
+          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+          const drawPath = (duration = 0.6) => {
+            if (!path) return;
+            const len = path.getTotalLength();
+            path.style.strokeDasharray = len;
+            path.style.strokeDashoffset = len;
+            if (reduce || typeof gsap === "undefined") {
+              path.style.strokeDashoffset = "0";
+              path.style.opacity = "1";
+              return;
+            }
+            gsap.to(path, { strokeDashoffset: 0, duration, ease: "power2.out" });
+          };
+
+          if (trigger === "load") {
+            this.draw = () => drawPath(0.6);
+            return;
+          }
+
+          if (trigger === "hover") {
+            this.style.opacity = "0.95";
+            const host = this.closest(".work-entry") || this.parentElement;
+            if (reduce) {
+              drawPath(0.01);
+              return;
+            }
+            if (path) {
+              const len = path.getTotalLength();
+              path.style.strokeDasharray = len;
+              path.style.strokeDashoffset = len;
+            }
+            host?.addEventListener("mouseenter", () => drawPath(0.25));
+            host?.addEventListener("focusin", () => drawPath(0.25));
+            return;
+          }
+
+          this.classList.add("needs-scroll-draw");
+          this.draw = () => drawPath(0.5);
+        }
+      }
+
+      customElements.define("ledger-rule", LedgerRule);
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const heroName = document.getElementById("name");
+      const heroRule = document.querySelector(".hero-rule");
+
+      if (reduceMotion || typeof gsap === "undefined") {
+        heroName.style.opacity = "1";
+        heroRule?.draw?.();
+        document.querySelectorAll(".reveal").forEach((el) => {
+          el.style.opacity = "1";
+          el.style.transform = "none";
+        });
+        document.querySelectorAll(".needs-scroll-draw").forEach((rule) => rule.draw?.());
+      } else {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.to(heroName, { opacity: 1, duration: 0.4, ease: "power1.out", onComplete: () => heroRule?.draw?.() });
+
+        const reveals = gsap.utils.toArray(".reveal");
+        reveals.forEach((el) => {
+          gsap.fromTo(
+            el,
+            { opacity: 0, y: 12 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.55,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 88%",
+                once: true
+              }
+            }
+          );
+        });
+
+        gsap.utils.toArray(".work-entry").forEach((entry, i) => {
+          gsap.fromTo(
+            entry,
+            { opacity: 0, y: 12 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.55,
+              ease: "power2.out",
+              delay: i * 0.1,
+              scrollTrigger: {
+                trigger: ".work-list",
+                start: "top 78%",
+                once: true
+              }
+            }
+          );
+        });
+
+        gsap.utils.toArray(".needs-scroll-draw").forEach((rule) => {
+          ScrollTrigger.create({
+            trigger: rule,
+            start: "top 92%",
+            once: true,
+            onEnter: () => rule.draw?.()
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
